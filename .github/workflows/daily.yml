@@ -7,7 +7,7 @@ on:
 
 jobs:
   run-pulse:
-    name: Run Pulse Bot  # <-- Fixed: changed 'job-name' to 'name'
+    name: Run Pulse Bot  
     runs-on: ubuntu-latest
     
     steps:
