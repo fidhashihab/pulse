@@ -5,7 +5,7 @@ from email.mime.text import MIMEText
 import requests
 
 
-def get_weather(city="Thiruvananthapuram"):
+def get_weather(city="kollam"):
     url = f"https://wttr.in/{city}?format=3"
     try:
         response = requests.get(url, timeout=10)
@@ -45,29 +45,22 @@ TODAY'S QUOTE
 ====================================="""
 
 
-# ===================================================
-# NEW FEATURE: Secure Email Transfer Function
-# ===================================================
 def send_email(summary_text):
     """Logs into Gmail server securely using environment variables."""
     sender = os.environ.get("EMAIL_SENDER")
     password = os.environ.get("EMAIL_PASSWORD")
     receiver = os.environ.get("EMAIL_RECEIVER")
 
-    # If variables aren't set (like running locally), skip smoothly
     if not all([sender, password, receiver]):
         print(
             "\n[Notice] Email credentials missing in environment. Skipping transmission."
         )
         return
-
-    # Package the payload
     msg = MIMEText(summary_text, "plain", "utf-8")
     msg["Subject"] = "Pulse Daily Summary Report"
     msg["From"] = sender
     msg["To"] = receiver
 
-    # Open SSL pipeline to Google's standard outgoing mail hub
     try:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
             server.login(sender, password)
@@ -84,7 +77,6 @@ def run():
     with open("daily_summary.txt", "w", encoding="utf-8") as f:
         f.write(summary)
 
-    # Fire the new email function
     send_email(summary)
     print("\nPulse execution complete.")
 
